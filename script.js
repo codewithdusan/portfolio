@@ -1,11 +1,11 @@
 const words = {
     en: [
-        "Junior .NET Developer",
+        ".NET Developer",
         "C# Developer",
         "Software Developer"
     ],
     sr: [
-        "Junior .NET Developer",
+        ".NET Developer",
         "C# Programer",
         "Programer softvera"
     ]
