@@ -1,15 +1,16 @@
 const words = {
     en: [
-        ".NET Developer",
-        "C# Developer",
-        "Software Developer"
+        "Full Stack Developer",
+        "Software Engineer",
+        "C# / .NET Developer"
     ],
     sr: [
-        ".NET Developer",
-        "C# Programer",
-        "Programer softvera"
+        "Full Stack Developer",
+        "Softverski inženjer",
+        "C# / .NET Programer"
     ]
 };
+
 
 let wordIndex = 0;
 let letterIndex = 0;
@@ -278,10 +279,10 @@ window.addEventListener("load", () => {
         loader.classList.add("loader-hidden");
     }, 1500);
 });
-// =========================
 
-// INTERACTIVE TERMINAL
-// =========================
+/* =====================================
+   INTERACTIVE PORTFOLIO TERMINAL
+===================================== */
 
 const terminalInput = document.getElementById("terminalInput");
 const terminalOutput = document.getElementById("terminalOutput");
@@ -291,194 +292,284 @@ if (terminalInput && terminalOutput) {
     const commands = {
 
         help: {
-            en: `Available commands:
-about       - About me
-skills      - My technical skills
-projects    - My projects
-experience  - Work experience
-education   - Education
-contact     - Contact information
-clear       - Clear terminal`,
+            en: `AVAILABLE COMMANDS
 
-            sr: `Dostupne komande:
-about       - O meni
-skills      - Moje veštine
-projects    - Moji projekti
-experience  - Radno iskustvo
-education   - Obrazovanje
-contact     - Kontakt informacije
-clear       - Obriši terminal`
+about       About me
+skills      Technical skills
+projects    Featured projects
+experience  Work experience
+education   Education
+contact     Contact information
+clear       Clear terminal
+
+Type any command to explore.`,
+            sr: `DOSTUPNE KOMANDE
+
+about       O meni
+skills      Tehničke veštine
+projects    Projekti
+experience  Radno iskustvo
+education   Obrazovanje
+contact     Kontakt informacije
+clear       Obriši terminal
+
+Unesi komandu da istražiš portfolio.`
         },
 
         about: {
-            en: `Name: Dušan Ristić
-Role: Junior .NET Developer
-Location: Serbia
+            en: `DUŠAN RISTIĆ
 
-Passionate about software development,
-C#, .NET and continuous learning.`,
+Role: Full Stack Developer
+Location: Niš, Serbia
+Education: Faculty of Electronic Engineering
+Graduated: 2026
 
-            sr: `Ime: Dušan Ristić
-Pozicija: Junior .NET Developer
-Lokacija: Srbija
+Focused on C#, .NET, backend development,
+databases and modern frontend technologies.`,
+            sr: `DUŠAN RISTIĆ
 
-Posvećen razvoju softvera,
-C#, .NET tehnologijama i kontinuiranom učenju.`
+Pozicija: Full Stack Developer
+Lokacija: Niš, Srbija
+Obrazovanje: Elektronski fakultet
+Diplomirao: 2026.
+
+Fokusiran na C#, .NET, backend razvoj,
+baze podataka i moderne frontend tehnologije.`
         },
 
         skills: {
-            en: `Technical Skills:
-C#              Learning
-.NET            Learning
-SQL Server      Learning
-HTML            Working knowledge
-CSS             Working knowledge
-JavaScript      Working knowledge
-Docker          Currently learning`,
+            en: `TECHNICAL SKILLS
 
-            sr: `Tehničke veštine:
-C#              Učenje
-.NET            Učenje
-SQL Server      Učenje
-HTML            Osnovno znanje
-CSS             Osnovno znanje
-JavaScript      Osnovno znanje
-Docker          Trenutno učim`
+BACKEND
+C#
+.NET
+ASP.NET Core
+Entity Framework Core
+LINQ
+
+DATABASE
+SQL Server
+SQL
+
+FRONTEND
+HTML5
+CSS3
+JavaScript
+React
+TypeScript
+
+TOOLS
+Git
+GitHub
+Visual Studio
+VS Code
+Docker - Learning`,
+            sr: `TEHNIČKE VEŠTINE
+
+BACKEND
+C#
+.NET
+ASP.NET Core
+Entity Framework Core
+LINQ
+
+BAZE PODATAKA
+SQL Server
+SQL
+
+FRONTEND
+HTML5
+CSS3
+JavaScript
+React
+TypeScript
+
+ALATI
+Git
+GitHub
+Visual Studio
+VS Code
+Docker - Učenje`
         },
 
         projects: {
-            en: `My Projects:
+            en: `FEATURED PROJECTS
 
-1. Car Service Management
-   C# | .NET | SQL Server
+01. Car Service Management
+    C# | ASP.NET Core MVC | EF Core | SQL Server
 
-2. Personal Developer Portfolio
-   HTML | CSS | JavaScript`,
+02. Fancy Calculator
+    React | TypeScript | Vite | Math.js
 
-            sr: `Moji projekti:
-
-1. Sistem za upravljanje auto-servisom
-   C# | .NET | SQL Server
-
-2. Lični developerski portfolio
-   HTML | CSS | JavaScript`
-        },
-
-        experience: {
-            en: `Work Experience:
-
-2019 - 2021
-Electrical Installation Worker
-Tilburg, Netherlands
-
-2022
-Graphic Designer - Inscape
-Belgrade
-
-2022
-Junior Frontend Developer
-MEGA Computer Engineering
-Belgrade`,
-
-            sr: `Radno iskustvo:
-
-2019 - 2021
-Radnik na elektroinstalacijama
-Tilburg, Holandija
-
-2022
-Grafički dizajner - Inscape
-Beograd
-
-2022
-Junior Frontend Developer
-MEGA Computer Engineering
-Beograd`
-        },
-
-        education: {
-            en: `Education:
-
-2014 - 2018
-Bora Stanković Grammar School
-
-2020
-Graphic Design Course - EUDUKA
-
-2022 - Present
-Faculty of Electronic Engineering
-University of Niš`,
-
-            sr: `Obrazovanje:
-
-2014 - 2018
-Gimnazija Bora Stanković
-
-2020
-Kurs grafičkog dizajna - EUDUKA
-
-2022 - Danas
-Elektronski fakultet
-Univerzitet u Nišu`
-        },
-
-        contact: {
-            en: `Email:
-dristic@elfak.rs
+03. Personal Portfolio
+    HTML | CSS | JavaScript
 
 GitHub:
 github.com/codewithdusan`,
+            sr: `ISTAKNUTI PROJEKTI
 
-            sr: `E-mail:
-dristic@elfak.rs
+01. Car Service Management
+    C# | ASP.NET Core MVC | EF Core | SQL Server
+
+02. Fancy Calculator
+    React | TypeScript | Vite | Math.js
+
+03. Lični portfolio
+    HTML | CSS | JavaScript
 
 GitHub:
 github.com/codewithdusan`
+        },
+
+        experience: {
+            en: `PROFESSIONAL EXPERIENCE
+
+2019 – 2021
+Electrical Installation Worker
+Tilburg, Netherlands
+
+2022 · 3 months
+Graphic Designer – Inscape
+Belgrade, Serbia
+
+2022 · 9 months
+Junior Frontend Developer
+MEGA Computer Engineering
+Belgrade, Serbia`,
+            sr: `PROFESIONALNO ISKUSTVO
+
+2019 – 2021
+Radnik na elektroinstalacijama
+Tilburg, Holandija
+
+2022 · 3 meseca
+Grafički dizajner – Inscape
+Beograd, Srbija
+
+2022 · 9 meseci
+Junior Frontend Developer
+MEGA Computer Engineering
+Beograd, Srbija`
+        },
+
+        education: {
+            en: `EDUCATION & TRAINING
+
+2022 – 2026
+Faculty of Electronic Engineering
+University of Niš
+Department of Computer Engineering
+and Informatics
+STATUS: GRADUATED
+
+2020
+Graphic Design Course – EUDUKA
+Adobe Photoshop & Illustrator`,
+            sr: `OBRAZOVANJE I OBUKE
+
+2022 – 2026
+Elektronski fakultet
+Univerzitet u Nišu
+Smer: Računarstvo i informatika
+STATUS: DIPLOMIRAO
+
+2020
+Kurs grafičkog dizajna – EUDUKA
+Adobe Photoshop i Illustrator`
+        },
+
+        contact: {
+            en: `CONTACT INFORMATION
+
+Email:
+codewithdusan@hotmail.com
+
+GitHub:
+github.com/codewithdusan
+
+Portfolio:
+codewithdusan.github.io/portfolio`,
+            sr: `KONTAKT INFORMACIJE
+
+E-mail:
+codewithdusan@hotmail.com
+
+GitHub:
+github.com/codewithdusan
+
+Portfolio:
+codewithdusan.github.io/portfolio`
         }
+
     };
 
-    terminalInput.addEventListener("keydown", function(event) {
+    function printTerminalLine(className, content) {
 
-        if (event.key !== "Enter") return;
+        const line = document.createElement("p");
 
-        const command = terminalInput.value.trim().toLowerCase();
+        line.className = className;
+        line.textContent = content;
+
+        terminalOutput.appendChild(line);
+
+    }
+
+    function executeCommand(value) {
+
+        const command = value.trim().toLowerCase();
 
         if (!command) return;
 
-        const commandLine = document.createElement("p");
-        commandLine.className = "terminal-command";
-        commandLine.textContent = "visitor@portfolio:~$ " + command;
-
-        terminalOutput.appendChild(commandLine);
+        printTerminalLine(
+            "terminal-command",
+            `visitor@portfolio:~$ ${command}`
+        );
 
         if (command === "clear") {
+
             terminalOutput.innerHTML = "";
+
+            terminalInput.value = "";
+            terminalOutput.scrollTop = 0;
+
+            return;
         }
 
-        else {
+        const response = commands[command];
 
-            const response = document.createElement("p");
-            response.className = "terminal-response";
+        if (response) {
 
-            if (commands[command]) {
-                response.textContent = commands[command][currentLanguage];
-            }
+            printTerminalLine(
+                "terminal-response",
+                response[currentLanguage]
+            );
 
-            else {
-                response.textContent = currentLanguage === "sr"
+        } else {
+
+            printTerminalLine(
+                "terminal-error",
+                currentLanguage === "sr"
                     ? "Nepoznata komanda. Ukucaj 'help' za dostupne komande."
-                    : "Command not found. Type 'help' to see available commands.";
-            }
+                    : "Command not found. Type 'help' to see available commands."
+            );
 
-            terminalOutput.appendChild(response);
         }
 
         terminalInput.value = "";
         terminalOutput.scrollTop = terminalOutput.scrollHeight;
 
+    }
+
+    terminalInput.addEventListener("keydown", event => {
+
+        if (event.key !== "Enter") return;
+
+        executeCommand(terminalInput.value);
+
     });
 
 }
+
 // =========================
 // SCROLL REVEAL ANIMATION
 // =========================
