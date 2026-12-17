@@ -801,9 +801,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
-
 // =========================================
-// GITHUB ACTIVITY - LAST 7 DAYS
+// GITHUB ACTIVITY - LAST 30 DAYS
 // =========================================
 
 document.addEventListener("DOMContentLoaded", async function () {
@@ -811,10 +810,18 @@ document.addEventListener("DOMContentLoaded", async function () {
     const githubTotal = document.getElementById("githubTotal");
     const githubChart = document.getElementById("githubChart");
 
-    // Provera da li GitHub kartica postoji
     if (!githubTotal || !githubChart) return;
 
     const username = "codewithdusan";
+
+    // Formatiranje datuma bez UTC pomeranja
+    function formatDateKey(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
 
     try {
 
@@ -833,7 +840,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             throw new Error("No contribution data");
         }
 
-        // Čuvanje doprinosa po datumima
         const contributionsMap = new Map(
             data.contributions.map(day => [
                 day.date,
@@ -841,78 +847,74 @@ document.addEventListener("DOMContentLoaded", async function () {
             ])
         );
 
-        // Poslednjih 7 dana
+        // Poslednjih 30 dana
         const days = [];
 
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
-        for (let i = 6; i >= 0; i--) {
+        for (let i = 29; i >= 0; i--) {
 
             const date = new Date(today);
             date.setDate(today.getDate() - i);
 
-            const year = date.getFullYear();
-            const month = String(date.getMonth() + 1).padStart(2, "0");
-            const day = String(date.getDate()).padStart(2, "0");
-
-            const dateKey = `${year}-${month}-${day}`;
+            const dateKey = formatDateKey(date);
 
             days.push({
                 date: dateKey,
                 count: contributionsMap.get(dateKey) || 0
             });
         }
-        // CURRENT STREAK
 
-function formatDateKey(date) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
+        // =========================================
+        // GITHUB STREAK
+        // =========================================
 
-    return `${year}-${month}-${day}`;
-}
+        let streakDate = new Date(today);
 
-let streakDate = new Date(today);
-
-// Ako danas nema doprinosa, proveravamo od juče
-if ((contributionsMap.get(formatDateKey(streakDate)) || 0) === 0) {
-    streakDate.setDate(streakDate.getDate() - 1);
-}
-
-let currentStreak = 0;
-
-while (true) {
-    const dateKey = formatDateKey(streakDate);
-    const count = contributionsMap.get(dateKey) || 0;
-
-    if (count === 0) break;
-
-    currentStreak++;
-
-    streakDate.setDate(streakDate.getDate() - 1);
-}
-
-document.getElementById("githubStreak").textContent = currentStreak;
-// LAST UPDATED
-
-// LAST UPDATED
-
-const lastUpdated = new Date();
-
-document.getElementById("githubLastUpdated").textContent =
-    lastUpdated.toLocaleString(
-        document.documentElement.lang === "sr" ? "sr-RS" : "en-GB",
-        {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            hourCycle: "h23"
+        if ((contributionsMap.get(formatDateKey(streakDate)) || 0) === 0) {
+            streakDate.setDate(streakDate.getDate() - 1);
         }
-    );
-        // Ukupan broj doprinosa
+
+        let currentStreak = 0;
+
+        while (true) {
+
+            const dateKey = formatDateKey(streakDate);
+            const count = contributionsMap.get(dateKey) || 0;
+
+            if (count === 0) break;
+
+            currentStreak++;
+
+            streakDate.setDate(streakDate.getDate() - 1);
+        }
+
+        document.getElementById("githubStreak").textContent = currentStreak;
+
+        // =========================================
+        // LAST UPDATED
+        // =========================================
+
+        const lastUpdated = new Date();
+
+        document.getElementById("githubLastUpdated").textContent =
+            lastUpdated.toLocaleString(
+                document.documentElement.lang === "sr" ? "sr-RS" : "en-GB",
+                {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hourCycle: "h23"
+                }
+            );
+
+        // =========================================
+        // GITHUB STATISTICS
+        // =========================================
+
         const total = days.reduce(
             (sum, day) => sum + day.count,
             0
@@ -920,29 +922,29 @@ document.getElementById("githubLastUpdated").textContent =
 
         githubTotal.textContent = total;
 
+        // Aktivni dani
+        const activeDays = days.filter(
+            day => day.count > 0
+        ).length;
+
+        document.getElementById("githubActiveDays").textContent = activeDays;
+
+        // Najaktivniji dan
+        const bestDay = Math.max(
+            ...days.map(day => day.count)
+        );
+
+        document.getElementById("githubBestDay").textContent = bestDay;
+
+        // Dnevni prosek
+        const average = (total / 30).toFixed(1);
+
+        document.getElementById("githubAverage").textContent = average;
+
         // =========================================
-        // DODATNE GITHUB STATISTIKE
-        // ========================================
-        // Broj aktivnih dana
-            const activeDays = days.filter(
-                day => day.count > 0
-            ).length;
+        // GITHUB CONTRIBUTION SQUARES
+        // =========================================
 
-            document.getElementById("githubActiveDays").textContent = activeDays;
-
-            // Najaktivniji dan
-            const bestDay = Math.max(
-                ...days.map(day => day.count)
-            );
-
-            document.getElementById("githubBestDay").textContent = bestDay;
-
-// Dnevni prosek
-const average = (total / 7).toFixed(1);
-
-document.getElementById("githubAverage").textContent = average;
-
-        // Kreiranje grafikona
         githubChart.innerHTML = "";
 
         const maxCount = Math.max(
@@ -950,80 +952,56 @@ document.getElementById("githubAverage").textContent = average;
             1
         );
 
-        // Nazivi dana
-        const dayNames = [
-            "Sun", "Mon", "Tue", "Wed",
-            "Thu", "Fri", "Sat"
+        const contributionColors = [
+            "#242424",
+            "#5c1018",
+            "#8e101d",
+            "#c51d2d",
+            "#ff2638"
         ];
 
-        const dayNamesSR = [
-            "Ned", "Pon", "Uto", "Sre",
-            "Čet", "Pet", "Sub"
-        ];
-
-        // Kreiranje stubića
         days.forEach((day, index) => {
 
             const item = document.createElement("div");
             item.className = "github-bar-item";
 
-            // Čuvamo datum da bismo mogli da menjamo jezik
             item.dataset.date = day.date;
+            item.dataset.count = day.count;
 
-            // Broj doprinosa
-            const count = document.createElement("span");
-            count.className = "github-bar-count";
-            count.textContent = day.count;
+            // Intenzitet doprinosa
+            const level = day.count === 0
+                ? 0
+                : Math.min(4, Math.ceil((day.count / maxCount) * 4));
 
-            // Stubić
-            const bar = document.createElement("div");
-            bar.className = "github-bar";
+            // Kvadrat
+            const square = document.createElement("div");
+            square.className = "github-bar";
+            square.style.backgroundColor = contributionColors[level];
 
-            const height = day.count === 0
-                ? 3
-                : Math.max(8, (day.count / maxCount) * 100);
+            square.style.animation = "githubSquareIn 0.4s ease both";
+            square.style.animationDelay = `${index * 25}ms`;
 
-            bar.style.height = `${height}px`;
-            bar.style.animation = "githubFadeIn 0.5s ease both";
-            bar.style.animationDelay = `${index * 80}ms`;
+            // Tooltip
+            const tooltip = document.createElement("div");
+            tooltip.className = "github-tooltip";
 
-            // Naziv dana
-            const dateLabel = document.createElement("span");
-            dateLabel.className = "github-bar-date";
-
-            const weekday = new Date(
+            const formattedDate = new Date(
                 day.date + "T12:00:00"
-            ).getDay();
+            ).toLocaleDateString(
+                currentLanguage === "sr" ? "sr-RS" : "en-US",
+                {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                }
+            );
 
-           const jezik = document.documentElement.lang;
+            tooltip.textContent =
+                `${formattedDate} · ${day.count} ` +
+                (currentLanguage === "sr" ? "doprinosa" : "contributions");
 
-                dateLabel.textContent =
-                    jezik === "sr"
-                    ? dayNamesSR[weekday]
-                    : dayNames[weekday];
-      // Tooltip
-                const tooltip = document.createElement("div");
-                tooltip.className = "github-tooltip";
-
-                const formattedDate = new Date(
-                        day.date + "T12:00:00"
-                    ).toLocaleDateString(
-            currentLanguage === "sr" ? "sr-RS" : "en-US",
-                    {
-                        day: "numeric",
-                        month: "short"
-                    }
-);
-
-tooltip.textContent =
-    `${formattedDate} · ${day.count} ` +
-    (currentLanguage === "sr" ? "doprinosa" : "contributions");
-
-item.appendChild(tooltip);
-            // Dodavanje elemenata
-            item.appendChild(count);
-            item.appendChild(bar);
-            item.appendChild(dateLabel);
+            item.appendChild(tooltip);
+            item.appendChild(square);
 
             githubChart.appendChild(item);
         });
@@ -1035,10 +1013,13 @@ item.appendChild(tooltip);
         githubTotal.textContent = "—";
 
         githubChart.textContent =
-            "GitHub activity is currently unavailable.";
+            currentLanguage === "sr"
+                ? "GitHub aktivnost trenutno nije dostupna."
+                : "GitHub activity is currently unavailable.";
     }
 
 });
+
 
 // =========================================
 // GITHUB CHART LANGUAGE
@@ -1048,44 +1029,70 @@ function updateGithubChartLanguage() {
 
     const days = document.querySelectorAll(".github-bar-item");
 
-    const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const dayNamesSR = ["Ned", "Pon", "Uto", "Sre", "Čet", "Pet", "Sub"];
-
     days.forEach(item => {
 
-        const dateLabel = item.querySelector(".github-bar-date");
+        const tooltip = item.querySelector(".github-tooltip");
 
-        if (!dateLabel) return;
+        if (!tooltip) return;
 
         const date = item.dataset.date;
+        const count = item.dataset.count;
 
         if (!date) return;
 
-        const weekday = new Date(date + "T12:00:00").getDay();
+        const formattedDate = new Date(
+            date + "T12:00:00"
+        ).toLocaleDateString(
+            currentLanguage === "sr" ? "sr-RS" : "en-US",
+            {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            }
+        );
 
-        dateLabel.textContent =
-            currentLanguage === "sr"
-                ? dayNamesSR[weekday]
-                : dayNames[weekday];
-        const tooltip = item.querySelector(".github-tooltip");
-
-if (tooltip) {
-    const formattedDate = new Date(
-        date + "T12:00:00"
-    ).toLocaleDateString(
-        currentLanguage === "sr" ? "sr-RS" : "en-US",
-        {
-            day: "numeric",
-            month: "short"
-        }
-    );
-
-    const count = item.querySelector(".github-bar-count").textContent;
-
-    tooltip.textContent =
-        `${formattedDate} · ${count} ` +
-        (currentLanguage === "sr" ? "doprinosa" : "contributions");
-}        
-
+        tooltip.textContent =
+            `${formattedDate} · ${count} ` +
+            (currentLanguage === "sr" ? "doprinosa" : "contributions");
     });
 }
+document.addEventListener("DOMContentLoaded", () => {
+    const lightbox = document.getElementById("imageLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const closeButton = document.getElementById("lightboxClose");
+
+    if (!lightbox || !lightboxImage || !closeButton) {
+        console.error("Lightbox HTML elements are missing!");
+        return;
+    }
+
+    document.querySelectorAll(".project-image").forEach(image => {
+        image.addEventListener("click", () => {
+            lightboxImage.src = image.currentSrc || image.src;
+            lightbox.classList.add("active");
+            document.body.style.overflow = "hidden";
+
+            console.log("Image opened:", lightboxImage.src);
+        });
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove("active");
+        document.body.style.overflow = "";
+        lightboxImage.src = "";
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", event => {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+    });
+});
